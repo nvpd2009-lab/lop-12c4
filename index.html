@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cổng Thông Tin Lớp 12C4 - GVCN Trương Thị Tố Thanh</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #eff6ff;
+      --secondary: #0f172a;
+      --bg: #f0f4f8;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+      --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* THANH ĐIỀU HƯỚNG */
+    header {
+      background: var(--card);
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--secondary);
+    }
+
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      padding: 0.55rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* KHUNG CHÍNH */
+    main {
+      max-width: 1200px;
+      width: 100%;
+      margin: 1.5rem auto;
+      padding: 0 1.25rem;
+      flex: 1;
+    }
+
+    .tab-section {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.25rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--secondary);
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 0.2rem;
+    }
+
+    .btn {
+      padding: 0.55rem 0.95rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn:hover { background: #f1f5f9; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-warning { background: #fef3c7; color: #b45309; border-color: #fde68a; }
+    .btn-warning.active-mode { background: var(--warning); color: #fff; border-color: var(--warning); }
+    .btn-danger { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+
+    /* TRANG CHỦ */
+    .hero-banner {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .hero-banner h1 { font-size: 1.75rem; margin-bottom: 0.45rem; }
+    .hero-banner p { opacity: 0.92; line-height: 1.5; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label { font-size: 0.82rem; color: var(--muted); font-weight: 700; }
+    .stat-value { font-size: 1.45rem; font-weight: 800; color: var(--primary); margin-top: 0.35rem; }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+
+    .quick-card {
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      background: var(--card);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .quick-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+
+    .quick-card h3 { margin-bottom: 0.4rem; color: var(--secondary); font-size: 1.05rem; }
+    .quick-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.45; }
+
+    /* SƠ ĐỒ CHỖ NGỒI (GIỮ PHONG CÁCH GỐC CỦA BẠN + NÂNG CẤP) */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      padding: 0.85rem;
+      background: #e2e8f0;
+      border-radius: 10px;
+    }
+
+    .search-input, .select-input {
+      padding: 0.55rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: #fff;
+      outline: none;
+    }
+
+    .search-input { min-width: 220px; flex: 1; }
+    .search-input:focus { border-color: var(--primary); }
+
+    .classroom-scroll {
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+    }
+
+    .classroom-wrapper {
+      min-width: 920px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .classroom-wrapper.student-view {
+      flex-direction: column-reverse;
+    }
+
+    .khu-vuc-tren {
+      display: grid;
+      grid-template-columns: 1fr 2fr 1fr;
+      align-items: center;
+      margin-bottom: 28px;
+      gap: 20px;
+    }
+
+    .classroom-wrapper.student-view .khu-vuc-tren {
+      margin-bottom: 0;
+      margin-top: 28px;
+    }
+
+    .ban-giao-vien {
+      background-color: #d97706;
+      color: white;
+      padding: 16px 12px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 14px;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .bang-den {
+      background-color: #1b5e20;
+      color: white;
+      padding: 20px;
+      border-radius: 10px;
+      font-size: 20px;
+      font-weight: bold;
+      text-align: center;
+      border: 4px solid #8d6e63;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      letter-spacing: 1px;
+    }
+
+    .cua-ra-vao {
+      background: #f8fafc;
+      border: 2px dashed #94a3b8;
+      color: #475569;
+      padding: 14px;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .so-do-lop {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .day-ban {
+      background-color: #e2e8f0;
+      padding: 14px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .classroom-wrapper.student-view .day-ban {
+      flex-direction: column-reverse;
+    }
+
+    .ten-day {
+      text-align: center;
+      font-weight: bold;
+      font-size: 15px;
+      color: #1d4ed8;
+      text-transform: uppercase;
+    }
+
+    .ban {
+      background-color: white;
+      border: 2px solid #3b82f6;
+      border-radius: 8px;
+      padding: 9px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+    }
+
+    .so-ban {
+      font-size: 12px;
+      color: #64748b;
+      margin-bottom: 6px;
+      text-align: center;
+      border-bottom: 1px dashed #cbd5e1;
+      padding-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .hai-nguoi {
+      display: flex;
+      justify-content: space-between;
+      gap: 7px;
+    }
+
+    .mot-nguoi {
+      display: flex;
+    }
+
+    .nguoi {
+      flex: 1;
+      background-color: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px 4px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 48px;
+    }
+
+    .nguoi:hover {
+      border-color: var(--primary);
+      background-color: #eff6ff;
+      transform: translateY(-2px);
+    }
+
+    .nguoi.empty {
+      border-style: dashed;
+      color: #94a3b8;
+      font-weight: normal;
+    }
+
+    .nguoi.highlight {
+      background-color: #fef08a;
+      border-color: #eab308;
+      box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.35);
+    }
+
+    .nguoi.dimmed {
+      opacity: 0.28;
+    }
+
+    .nguoi.selected-swap {
+      background-color: #dbeafe;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.4);
+    }
+
+    .role-tag {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      align-self: center;
+    }
+
+    /* BẢNG DANH SÁCH & THỜI KHÓA BIỂU */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 0.7rem 0.85rem;
+      text-align: left;
+    }
+    th { background: #f1f5f9; font-weight: 700; color: var(--secondary); }
+    tr:hover td { background: #f8fafc; }
+
+    td[contenteditable="true"]:focus {
+      outline: 2px solid var(--primary);
+      background: #eff6ff;
+    }
+
+    /* THÔNG BÁO */
+    .notice-list { display: flex; flex-direction: column; gap: 0.85rem; }
+    .notice-item {
+      border-left: 4px solid var(--primary);
+      background: #f8fafc;
+      padding: 0.95rem 1.1rem;
+      border-radius: 0 8px 8px 0;
+    }
+    .notice-item.important { border-left-color: var(--danger); background: #fef2f2; }
+    .notice-date { font-size: 0.78rem; color: var(--muted); margin-bottom: 0.25rem; }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.18);
+    }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1.25rem; }
+
+    footer {
+      text-align: center;
+      padding: 1.2rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid #e2e8f0;
+      background: var(--card);
+      margin-top: 2rem;
+    }
+
+    @media print {
+      header, .controls-bar, footer, .no-print { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; border: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- THANH ĐIỀU HƯỚNG -->
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <span class="brand-badge">12C4</span>
+        <span>Cổng Thông Tin Lớp Học</span>
+      </div>
+      <nav>
+        <button class="nav-btn active" data-tab="home">Trang chủ</button>
+        <button class="nav-btn" data-tab="seating">Sơ đồ chỗ ngồi</button>
+        <button class="nav-btn" data-tab="roster">Danh sách lớp</button>
+        <button class="nav-btn" data-tab="schedule">Thời khóa biểu</button>
+        <button class="nav-btn" data-tab="rules">Nội quy & Thông báo</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. TRANG CHỦ -->
+    <section id="home" class="tab-section active">
+      <div class="hero-banner">
+        <div>
+          <h1>Cổng Thông Tin Tập Thể Lớp 12C4</h1>
+          <p>Giáo viên chủ nhiệm: <strong>Cô Trương Thị Tố Thanh</strong> • Niên khóa 2026 – 2027</p>
+        </div>
+        <button class="btn" style="background:#fff; color:#1d4ed8;" onclick="switchTab('seating')">Xem Sơ đồ chỗ ngồi →</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">SĨ SỐ LỚP</div>
+          <div class="stat-value" id="stat-total">41 Học sinh</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">CẤU TRÚC PHÒNG HỌC</div>
+          <div class="stat-value">4 Dãy (21 Bàn)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">GIÁO VIÊN CHỦ NHIỆM</div>
+          <div class="stat-value" style="font-size:1.15rem; padding-top:0.35rem;">Trương Thị Tố Thanh</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">NĂM HỌC</div>
+          <div class="stat-value">2026 – 2027</div>
+        </div>
+      </div>
+
+      <div class="quick-grid">
+        <div class="quick-card" onclick="switchTab('seating')">
+          <h3>🪑 Sơ đồ chỗ ngồi lớp 12C4</h3>
+          <p>Tìm nhanh tên thành viên, bật chế độ đổi chỗ trực tiếp, đảo góc nhìn bảng đen và in sơ đồ.</p>
+        </div>
+        <div class="quick-card" onclick="switchTab('roster')">
+          <h3>📋 Danh sách lớp đồng bộ</h3>
+          <p>Tự động cập nhật dãy bàn và vị trí ngồi của 41 thành viên mỗi khi thay đổi trên sơ đồ.</p>
+        </div>
+        <div class="quick-card" onclick="switchTab('schedule')">
+          <h3>📅 Thời khóa biểu tuần</h3>
+          <p>Tra cứu lịch học các ngày trong tuần. Bấm trực tiếp vào từng ô môn học để chỉnh sửa.</p>
+        </div>
+        <div class="quick-card" onclick="switchTab('rules')">
+          <h3>📢 Nội quy & Thông báo</h3>
+          <p>Theo dõi lịch trực nhật theo dãy, quy định nề nếp và thông báo từ GVCN.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SƠ ĐỒ CHỖ NGỒI -->
+    <section id="seating" class="tab-section">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">SƠ ĐỒ CHỖ NGỒI LỚP HỌC 12C4</h2>
+            <p class="section-sub">Bấm vào tên học sinh để sửa thông tin/chức vụ, hoặc bật "Đổi chỗ" để hoán đổi 2 vị trí.</p>
+          </div>
+          <div class="no-print" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button class="btn btn-warning" id="btn-swap-mode" onclick="toggleSwapMode()">⇄ Đổi chỗ: TẮT</button>
+            <button class="btn" onclick="toggleViewMode()">🔄 Đảo góc nhìn</button>
+            <button class="btn btn-primary" onclick="window.print()">🖨️ In sơ đồ</button>
+          </div>
+        </div>
+
+        <div class="controls-bar no-print">
+          <input type="text" id="seat-search" class="search-input" placeholder="🔍 Tìm tên học sinh (VD: Phương Đông, Bảo Linh, Quốc Việt)..." oninput="renderSeats()" />
+          <select id="day-filter" class="select-input" onchange="renderSeats()">
+            <option value="all">Tất cả 4 dãy</option>
+            <option value="1">Dãy 1 (5 bàn)</option>
+            <option value="2">Dãy 2 (6 bàn)</option>
+            <option value="3">Dãy 3 (5 bàn)</option>
+            <option value="4">Dãy 4 (5 bàn)</option>
+          </select>
+          <button class="btn btn-danger" onclick="resetDefaultData()">↺ Khôi phục sơ đồ gốc</button>
+        </div>
+
+        <div class="classroom-scroll">
+          <div class="classroom-wrapper" id="classroom-wrapper">
+            <div class="khu-vuc-tren">
+              <div class="ban-giao-vien">GVCN TRƯƠNG THỊ TỐ THANH</div>
+              <div class="bang-den">BẢNG ĐEN</div>
+              <div class="cua-ra-vao">🚪 CỬA RA VÀO</div>
+            </div>
+            <div class="so-do-lop" id="so-do-lop"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DANH SÁCH LỚP -->
+    <section id="roster" class="tab-section">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Danh Sách Học Sinh Lớp 12C4</h2>
+            <p class="section-sub">Tự động đồng bộ vị trí ngồi từ sơ đồ lớp (41 thành viên).</p>
+          </div>
+          <input type="text" id="roster-search" class="search-input" style="max-width:280px;" placeholder="🔍 Tìm theo tên, dãy, chức vụ..." oninput="renderRoster()" />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:60px;">STT</th>
+                <th>Họ và Tên</th>
+                <th>Chức vụ</th>
+                <th>Dãy</th>
+                <th>Vị trí bàn</th>
+                <th style="width:100px;">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="roster-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. THỜI KHÓA BIỂU -->
+    <section id="schedule" class="tab-section">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Thời Khóa Biểu Lớp 12C4</h2>
+            <p class="section-sub">Bấm trực tiếp vào từng ô môn học để chỉnh sửa, dữ liệu tự động lưu trên máy.</p>
+          </div>
+          <button class="btn btn-danger" onclick="resetSchedule()">↺ Đặt lại TKB mặc định</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tiết</th>
+                <th>Thứ 2</th>
+                <th>Thứ 3</th>
+                <th>Thứ 4</th>
+                <th>Thứ 5</th>
+                <th>Thứ 6</th>
+                <th>Thứ 7</th>
+              </tr>
+            </thead>
+            <tbody id="schedule-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. NỘI QUY & THÔNG BÁO -->
+    <section id="rules" class="tab-section">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Thông Báo & Nội Quy Lớp 12C4</h2>
+            <p class="section-sub">Thông tin sinh hoạt chung từ GVCN Trương Thị Tố Thanh và Ban cán sự lớp.</p>
+          </div>
+        </div>
+        <div class="notice-list">
+          <div class="notice-item important">
+            <div class="notice-date">📌 Thông báo từ GVCN Trương Thị Tố Thanh</div>
+            <strong>Kế hoạch học tập & ôn thi cuối cấp:</strong> Các thành viên đi học đúng giờ, chuẩn bị đầy đủ bài trước khi đến lớp và giữ trật tự trong giờ tự học.
+          </div>
+          <div class="notice-item">
+            <div class="notice-date">🧹 Phân công trực nhật theo Dãy</div>
+            <strong>Lịch trực nhật tuần:</strong> Dãy 1 (Thứ 2), Dãy 2 (Thứ 3), Dãy 3 (Thứ 4), Dãy 4 (Thứ 5). Thứ 6 & Thứ 7 trực theo phân công của Lớp phó lao động.
+          </div>
+          <div class="notice-item">
+            <div class="notice-date">🪑 Quy định chỗ ngồi</div>
+            <strong>Giữ gìn vệ sinh & tài sản chung:</strong> Ngồi đúng vị trí theo sơ đồ lớp đã duyệt; không tự ý đổi chỗ khi chưa có sự đồng ý của GVCN.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL SỬA THÔNG TIN -->
+  <div class="modal-backdrop" id="edit-modal">
+    <div class="modal-box">
+      <h3 style="margin-bottom:0.3rem;">Cập nhật vị trí ngồi</h3>
+      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1rem;" id="modal-subtitle"></p>
+      <div class="form-group">
+        <label>Họ và tên học sinh (để trống nếu là ghế trống)</label>
+        <input type="text" id="input-student-name" placeholder="Nhập họ và tên..." />
+      </div>
+      <div class="form-group">
+        <label>Chức vụ</label>
+        <select id="input-student-role">
+          <option value="Thành viên">Thành viên</option>
+          <option value="Lớp trưởng">Lớp trưởng</option>
+          <option value="Lớp phó học tập">Lớp phó học tập</option>
+          <option value="Lớp phó kỷ luật">Lớp phó kỷ luật</option>
+          <option value="Bí thư">Bí thư</option>
+          <option value="Tổ trưởng">Tổ trưởng</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn" onclick="closeModal()">Hủy</button>
+        <button class="btn btn-primary" onclick="saveSeatEdit()">Lưu thay đổi</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Cổng Thông Tin Lớp 12C4 • GVCN: Trương Thị Tố Thanh
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'sodo_12c4_real_v1';
+    const SCHEDULE_KEY = 'tkb_12c4_real_v1';
+
+    // DỮ LIỆU CHÍNH XÁC TỪ CODE CỦA BẠN
+    const DEFAULT_CLASS_DATA = [
+      {
+        day: 1,
+        label: "Dãy 1 (5 bàn)",
+        desks: [
+          { ban: 1, type: "hai-nguoi", seats: [{ id: "1-1-0", name: "LÊ NGỌC BẢO LINH", role: "Thành viên" }, { id: "1-1-1", name: "VÕ TRÍ DŨNG", role: "Thành viên" }] },
+          { ban: 2, type: "hai-nguoi", seats: [{ id: "1-2-0", name: "NGUYỄN THỊ KHÁNH HẠ", role: "Thành viên" }, { id: "1-2-1", name: "VÕ THỊ THU TRANG", role: "Thành viên" }] },
+          { ban: 3, type: "hai-nguoi", seats: [{ id: "1-3-0", name: "NGUYỄN THÀNH NGUYỄN", role: "Thành viên" }, { id: "1-3-1", name: "NGUYỄN TIẾN ĐỨC", role: "Thành viên" }] },
+          { ban: 4, type: "hai-nguoi", seats: [{ id: "1-4-0", name: "NGUYỄN BẢO NGỌC", role: "Thành viên" }, { id: "1-4-1", name: "LÊ THỊ THỦY TIÊN", role: "Thành viên" }] },
+          { ban: 5, type: "hai-nguoi", seats: [{ id: "1-5-0", name: "ĐỖ HOÀNG TUẤN ĐẠT", role: "Thành viên" }, { id: "1-5-1", name: "LÊ THÀNH LONG", role: "Thành viên" }] }
+        ]
+      },
+      {
+        day: 2,
+        label: "Dãy 2 (6 bàn)",
+        desks: [
+          { ban: 1, type: "hai-nguoi", seats: [{ id: "2-1-0", name: "THÂN NGUYỄN NGÂN TRÚC", role: "Thành viên" }, { id: "2-1-1", name: "NGUYỄN NGỌC Ý THƯƠNG", role: "Thành viên" }] },
+          { ban: 2, type: "hai-nguoi", seats: [{ id: "2-2-0", name: "BÙI NGỌC MINH ÁNH", role: "Thành viên" }, { id: "2-2-1", name: "NGUYỄN MAI PHƯƠNG", role: "Thành viên" }] },
+          { ban: 3, type: "hai-nguoi", seats: [{ id: "2-3-0", name: "TRẦN VŨ MINH TUẤN", role: "Thành viên" }, { id: "2-3-1", name: "NGUYỄN TRẦN TRÚC LY", role: "Thành viên" }] },
+          { ban: 4, type: "hai-nguoi", seats: [{ id: "2-4-0", name: "NGUYỄN VĂN HẢI", role: "Thành viên" }, { id: "2-4-1", name: "MAI CÔNG TUẤN", role: "Thành viên" }] },
+          { ban: 5, type: "hai-nguoi", seats: [{ id: "2-5-0", name: "TRẦN NGUYỄN THẢO UYÊN", role: "Thành viên" }, { id: "2-5-1", name: "NGUYỄN TRẦN ANH KHÔI", role: "Thành viên" }] },
+          { ban: 6, type: "mot-nguoi", seats: [{ id: "2-6-0", name: "HỒ QUỐC VIỆT", role: "Thành viên" }] }
+        ]
+      },
+      {
+        day: 3,
+        label: "Dãy 3 (5 bàn)",
+        desks: [
+          { ban: 1, type: "hai-nguoi", seats: [{ id: "3-1-0", name: "HOÀNG THỊNH", role: "Thành viên" }, { id: "3-1-1", name: "HUỲNH THỊ PHƯƠNG LINH", role: "Thành viên" }] },
+          { ban: 2, type: "hai-nguoi", seats: [{ id: "3-2-0", name: "TRẦN HUỲNH MINH LAI", role: "Thành viên" }, { id: "3-2-1", name: "NGUYỄN THẾ MẠNH", role: "Thành viên" }] },
+          { ban: 3, type: "hai-nguoi", seats: [{ id: "3-3-0", name: "NGUYỄN PHƯƠNG CƯỜNG", role: "Thành viên" }, { id: "3-3-1", name: "LÊ HOÀNG QUÂN", role: "Thành viên" }] },
+          { ban: 4, type: "hai-nguoi", seats: [{ id: "3-4-0", name: "HOÀNG TRẦN PHƯƠNG HÀ", role: "Thành viên" }, { id: "3-4-1", name: "ĐỖ THỊ BẢO NHƯ", role: "Thành viên" }] },
+          { ban: 5, type: "hai-nguoi", seats: [{ id: "3-5-0", name: "PHAN ĐẠI PHÚC", role: "Thành viên" }, { id: "3-5-1", name: "NGUYỄN TRẦN THÀNH QUANG", role: "Thành viên" }] }
+        ]
+      },
+      {
+        day: 4,
+        label: "Dãy 4 (5 bàn)",
+        desks: [
+          { ban: 1, type: "hai-nguoi", seats: [{ id: "4-1-0", name: "PHAN VĂN HOÀNG DIỆP", role: "Thành viên" }, { id: "4-1-1", name: "NGUYỄN THÙY DƯƠNG", role: "Thành viên" }] },
+          { ban: 2, type: "hai-nguoi", seats: [{ id: "4-2-0", name: "TRẦN QUỐC DŨNG", role: "Thành viên" }, { id: "4-2-1", name: "HỒ SỸ CHÁNH TÍN", role: "Thành viên" }] },
+          { ban: 3, type: "hai-nguoi", seats: [{ id: "4-3-0", name: "ĐINH BẢO NGỌC", role: "Thành viên" }, { id: "4-3-1", name: "NGUYỄN THỊ THÙY TRANG", role: "Thành viên" }] },
+          { ban: 4, type: "hai-nguoi", seats: [{ id: "4-4-0", name: "BÙI KHÁNH HIỀN", role: "Thành viên" }, { id: "4-4-1", name: "NGUYỄN VŨ TRÂM ANH", role: "Thành viên" }] },
+          { ban: 5, type: "hai-nguoi", seats: [{ id: "4-5-0", name: "NGÔ QUANG VINH", role: "Thành viên" }, { id: "4-5-1", name: "NGUYỄN VŨ PHƯƠNG ĐÔNG", role: "Thành viên" }] }
+        ]
+      }
+    ];
+
+    const DEFAULT_SCHEDULE = [
+      ["Chào cờ", "Toán", "Ngữ văn", "Vật lý", "Hóa học", "Tiếng Anh"],
+      ["Sinh hoạt", "Toán", "Ngữ văn", "Vật lý", "Hóa học", "Tiếng Anh"],
+      ["Toán", "Lịch sử", "Tiếng Anh", "Sinh học", "Tin học", "Ngữ văn"],
+      ["Vật lý", "Địa lý", "GDQP", "Toán", "Thể dục", "Ngữ văn"],
+      ["Hóa học", "Tiếng Anh", "Tin học", "Công nghệ", "GDCD", "Sinh hoạt lớp"]
+    ];
+
+    let classData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(JSON.stringify(DEFAULT_CLASS_DATA));
+    let schedule = JSON.parse(localStorage.getItem(SCHEDULE_KEY)) || JSON.parse(JSON.stringify(DEFAULT_SCHEDULE));
+    let swapMode = false;
+    let selectedSeatId = null;
+    let editingSeatId = null;
+
+    // CHUYỂN TAB
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.toggle('active', sec.id === tabId));
+      if (tabId === 'roster') renderRoster();
+      if (tabId === 'home') updateStats();
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(classData));
+      updateStats();
+    }
+
+    function findSeatById(id) {
+      for (const d of classData) {
+        for (const desk of d.desks) {
+          for (const seat of desk.seats) {
+            if (seat.id === id) return { seat, day: d.day, ban: desk.ban, type: desk.type };
+          }
+        }
+      }
+      return null;
+    }
+
+    function updateStats() {
+      let count = 0;
+      classData.forEach(d => d.desks.forEach(desk => desk.seats.forEach(s => {
+        if (s.name.trim()) count++;
+      })));
+      document.getElementById('stat-total').textContent = `${count} Học sinh`;
+    }
+
+    // RENDER SƠ ĐỒ CHỖ NGỒI
+    function renderSeats() {
+      const container = document.getElementById('so-do-lop');
+      const keyword = document.getElementById('seat-search').value.trim().toLowerCase();
+      const dayFilter = document.getElementById('day-filter').value;
+      container.innerHTML = '';
+
+      classData.forEach(d => {
+        const dayEl = document.createElement('div');
+        dayEl.className = 'day-ban';
+        if (dayFilter !== 'all' && String(d.day) !== dayFilter) {
+          dayEl.style.opacity = '0.3';
+        }
+
+        const titleEl = document.createElement('div');
+        titleEl.className = 'ten-day';
+        titleEl.textContent = d.label;
+        dayEl.appendChild(titleEl);
+
+        d.desks.forEach(desk => {
+          const banEl = document.createElement('div');
+          banEl.className = 'ban';
+
+          const soBanEl = document.createElement('div');
+          soBanEl.className = 'so-ban';
+          soBanEl.textContent = `Bàn ${desk.ban}`;
+          banEl.appendChild(soBanEl);
+
+          const groupEl = document.createElement('div');
+          groupEl.className = desk.type;
+
+          desk.seats.forEach(seat => {
+            const seatEl = document.createElement('div');
+            const isEmpty = !seat.name.trim();
+            seatEl.className = 'nguoi' + (isEmpty ? ' empty' : '');
+
+            if (keyword) {
+              const match = seat.name.toLowerCase().includes(keyword) || seat.role.toLowerCase().includes(keyword);
+              seatEl.classList.add(match ? 'highlight' : 'dimmed');
+            }
+
+            if (swapMode && selectedSeatId === seat.id) {
+              seatEl.classList.add('selected-swap');
+            }
+
+            const roleHtml = (!isEmpty && seat.role !== 'Thành viên')
+              ? `<span class="role-tag">${seat.role}</span>`
+              : '';
+
+            seatEl.innerHTML = `<span>${isEmpty ? '(Trống)' : seat.name}</span>${roleHtml}`;
+            seatEl.onclick = () => handleSeatClick(seat.id);
+            groupEl.appendChild(seatEl);
+          });
+
+          banEl.appendChild(groupEl);
+          dayEl.appendChild(banEl);
+        });
+
+        container.appendChild(dayEl);
+      });
+    }
+
+    function handleSeatClick(id) {
+      if (swapMode) {
+        if (selectedSeatId === null) {
+          selectedSeatId = id;
+          renderSeats();
+        } else if (selectedSeatId === id) {
+          selectedSeatId = null;
+          renderSeats();
+        } else {
+          const first = findSeatById(selectedSeatId).seat;
+          const second = findSeatById(id).seat;
+          const tempName = first.name;
+          const tempRole = first.role;
+          first.name = second.name;
+          first.role = second.role;
+          second.name = tempName;
+          second.role = tempRole;
+          selectedSeatId = null;
+          saveData();
+          renderSeats();
+        }
+      } else {
+        openEditModal(id);
+      }
+    }
+
+    function toggleSwapMode() {
+      swapMode = !swapMode;
+      selectedSeatId = null;
+      const btn = document.getElementById('btn-swap-mode');
+      btn.textContent = swapMode ? '⇄ Đổi chỗ: BẬT (Chọn 2 bạn)' : '⇄ Đổi chỗ: TẮT';
+      btn.classList.toggle('active-mode', swapMode);
+      renderSeats();
+    }
+
+    function toggleViewMode() {
+      document.getElementById('classroom-wrapper').classList.toggle('student-view');
+    }
+
+    function resetDefaultData() {
+      if (!confirm('Khôi phục toàn bộ sơ đồ 12C4 về danh sách gốc?')) return;
+      classData = JSON.parse(JSON.stringify(DEFAULT_CLASS_DATA));
+      saveData();
+      renderSeats();
+      renderRoster();
+    }
+
+    // MODAL SỬA THÔNG TIN
+    function openEditModal(id) {
+      editingSeatId = id;
+      const info = findSeatById(id);
+      const sideText = info.type === 'mot-nguoi' ? 'Bàn đơn' : (id.endsWith('-0') ? 'Bên trái' : 'Bên phải');
+      document.getElementById('modal-subtitle').textContent = `Dãy ${info.day} • Bàn ${info.ban} (${sideText})`;
+      document.getElementById('input-student-name').value = info.seat.name;
+      document.getElementById('input-student-role').value = info.seat.role;
+      document.getElementById('edit-modal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('edit-modal').classList.remove('open');
+      editingSeatId = null;
+    }
+
+    function saveSeatEdit() {
+      if (!editingSeatId) return;
+      const info = findSeatById(editingSeatId);
+      info.seat.name = document.getElementById('input-student-name').value.trim().toUpperCase();
+      info.seat.role = info.seat.name ? document.getElementById('input-student-role').value : 'Thành viên';
+      saveData();
+      renderSeats();
+      renderRoster();
+      closeModal();
+    }
+
+    // DANH SÁCH LỚP
+    function renderRoster() {
+      const tbody = document.getElementById('roster-body');
+      const keyword = document.getElementById('roster-search').value.trim().toLowerCase();
+      tbody.innerHTML = '';
+
+      let stt = 1;
+      classData.forEach(d => {
+        d.desks.forEach(desk => {
+          desk.seats.forEach((seat, idx) => {
+            if (!seat.name.trim()) return;
+            const posText = desk.type === 'mot-nguoi' ? `Bàn ${desk.ban} (Bàn đơn)` : `Bàn ${desk.ban} (${idx === 0 ? 'Trái' : 'Phải'})`;
+            const match = !keyword ||
+              seat.name.toLowerCase().includes(keyword) ||
+              seat.role.toLowerCase().includes(keyword) ||
+              `dãy ${d.day}`.includes(keyword);
+
+            if (match) {
+              const tr = document.createElement('tr');
+              tr.innerHTML = `
+                <td>${stt++}</td>
+                <td><strong>${seat.name}</strong></td>
+                <td>${seat.role}</td>
+                <td>Dãy ${d.day}</td>
+                <td>${posText}</td>
+                <td><button class="btn" style="padding:0.3rem 0.6rem; font-size:0.8rem;" onclick="openEditModal('${seat.id}')">Sửa</button></td>
+              `;
+              tbody.appendChild(tr);
+            }
+          });
+        });
+      });
+    }
+
+    // THỜI KHÓA BIỂU
+    function renderSchedule() {
+      const tbody = document.getElementById('schedule-body');
+      tbody.innerHTML = '';
+      schedule.forEach((row, rIdx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td><strong>Tiết ${rIdx + 1}</strong></td>` +
+          row.map((sub, cIdx) => `
+            <td contenteditable="true" onblur="updateSchedule(${rIdx}, ${cIdx}, this.innerText)">${sub}</td>
+          `).join('');
+        tbody.appendChild(tr);
+      });
+    }
+
+    function updateSchedule(r, c, val) {
+      schedule[r][c] = val.trim();
+      localStorage.setItem(SCHEDULE_KEY, JSON.stringify(schedule));
+    }
+
+    function resetSchedule() {
+      if (!confirm('Đặt lại thời khóa biểu mặc định?')) return;
+      schedule = JSON.parse(JSON.stringify(DEFAULT_SCHEDULE));
+      localStorage.setItem(SCHEDULE_KEY, JSON.stringify(schedule));
+      renderSchedule();
+    }
+
+    // KHỞI TẠO
+    updateStats();
+    renderSeats();
+    renderRoster();
+    renderSchedule();
+  </script>
+</body>
+</html>
+EOF
