@@ -78,21 +78,26 @@
       display: flex;
       gap: 0.35rem;
       flex-wrap: wrap;
+      align-items: center;
     }
 
-    .nav-btn {
+    .nav-btn, .nav-link-ext {
       border: none;
       background: transparent;
-      padding: 0.55rem 0.95rem;
+      padding: 0.55rem 0.9rem;
       border-radius: 8px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
       transition: 0.2s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
     }
 
-    .nav-btn:hover {
+    .nav-btn:hover, .nav-link-ext:hover {
       background: var(--primary-light);
       color: var(--primary);
     }
@@ -100,6 +105,12 @@
     .nav-btn.active {
       background: var(--primary);
       color: #fff;
+    }
+
+    .nav-link-ext {
+      border: 1px solid #bfdbfe;
+      color: var(--primary-dark);
+      background: #f8fafc;
     }
 
     /* KHUNG CHÍNH */
@@ -168,6 +179,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
+      text-decoration: none;
     }
 
     .btn:hover { background: #f1f5f9; }
@@ -193,6 +205,7 @@
 
     .hero-banner h1 { font-size: 1.75rem; margin-bottom: 0.45rem; }
     .hero-banner p { opacity: 0.92; line-height: 1.5; }
+    .hero-actions { display: flex; gap: 0.65rem; flex-wrap: wrap; }
 
     .stats-grid {
       display: grid;
@@ -235,7 +248,104 @@
     .quick-card h3 { margin-bottom: 0.4rem; color: var(--secondary); font-size: 1.05rem; }
     .quick-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.45; }
 
-    /* SƠ ĐỒ CHỖ NGỒI (GIỮ PHONG CÁCH GỐC CỦA BẠN + NÂNG CẤP) */
+    /* THƯ VIỆN ẢNH LỚP */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .photo-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.1);
+    }
+
+    .photo-thumb-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #e2e8f0;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .photo-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-caption {
+      padding: 0.75rem 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .photo-del-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+      padding: 0.2rem 0.4rem;
+      border-radius: 6px;
+    }
+
+    .photo-del-btn:hover {
+      background: #fee2e2;
+      color: var(--danger);
+    }
+
+    /* LIGHTBOX XEM ẢNH LỚN */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 300;
+      padding: 1.25rem;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .lightbox-backdrop.open {
+      display: flex;
+    }
+
+    .lightbox-backdrop img {
+      max-width: 92vw;
+      max-height: 80vh;
+      border-radius: 10px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+      object-fit: contain;
+    }
+
+    .lightbox-caption {
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    /* SƠ ĐỒ CHỖ NGỒI */
     .controls-bar {
       display: flex;
       flex-wrap: wrap;
@@ -506,6 +616,16 @@
       margin-top: 2rem;
     }
 
+    footer a {
+      color: var(--primary-dark);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
     @media print {
       header, .controls-bar, footer, .no-print { display: none !important; }
       body { background: #fff; }
@@ -524,10 +644,14 @@
       </div>
       <nav>
         <button class="nav-btn active" data-tab="home">Trang chủ</button>
+        <button class="nav-btn" data-tab="gallery">Ảnh lớp</button>
         <button class="nav-btn" data-tab="seating">Sơ đồ chỗ ngồi</button>
         <button class="nav-btn" data-tab="roster">Danh sách lớp</button>
         <button class="nav-btn" data-tab="schedule">Thời khóa biểu</button>
         <button class="nav-btn" data-tab="rules">Nội quy & Thông báo</button>
+        <a class="nav-link-ext" href="https://c3kontum.quangngai.edu.vn" target="_blank" rel="noopener noreferrer">
+          🏫 Website Trường ↗
+        </a>
       </nav>
     </div>
   </header>
@@ -540,7 +664,12 @@
           <h1>Cổng Thông Tin Tập Thể Lớp 12C4</h1>
           <p>Giáo viên chủ nhiệm: <strong>Cô Trương Thị Tố Thanh</strong> • Niên khóa 2026 – 2027</p>
         </div>
-        <button class="btn" style="background:#fff; color:#1d4ed8;" onclick="switchTab('seating')">Xem Sơ đồ chỗ ngồi →</button>
+        <div class="hero-actions">
+          <button class="btn" style="background:#fff; color:#1d4ed8;" onclick="switchTab('seating')">Xem Sơ đồ chỗ ngồi →</button>
+          <a class="btn" style="background:rgba(255,255,255,0.15); color:#fff; border-color:rgba(255,255,255,0.4);" href="https://c3kontum.quangngai.edu.vn" target="_blank" rel="noopener noreferrer">
+            🌐 Cổng thông tin Nhà trường
+          </a>
+        </div>
       </div>
 
       <div class="stats-grid">
@@ -557,12 +686,20 @@
           <div class="stat-value" style="font-size:1.15rem; padding-top:0.35rem;">Trương Thị Tố Thanh</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">NĂM HỌC</div>
-          <div class="stat-value">2026 – 2027</div>
+          <div class="stat-label">WEBSITE NHÀ TRƯỜNG</div>
+          <div class="stat-value" style="font-size:0.95rem; padding-top:0.45rem;">
+            <a href="https://c3kontum.quangngai.edu.vn" target="_blank" rel="noopener noreferrer" style="color:var(--primary); text-decoration:none;">
+              c3kontum.quangngai.edu.vn ↗
+            </a>
+          </div>
         </div>
       </div>
 
       <div class="quick-grid">
+        <div class="quick-card" onclick="switchTab('gallery')">
+          <h3>📸 Kho ảnh kỷ niệm 12C4</h3>
+          <p>Xem lại các khoảnh khắc lao động tập thể, Đại hội Chi đoàn và kỷ niệm ngày 20/11 cùng tập thể lớp.</p>
+        </div>
         <div class="quick-card" onclick="switchTab('seating')">
           <h3>🪑 Sơ đồ chỗ ngồi lớp 12C4</h3>
           <p>Tìm nhanh tên thành viên, bật chế độ đổi chỗ trực tiếp, đảo góc nhìn bảng đen và in sơ đồ.</p>
@@ -575,14 +712,39 @@
           <h3>📅 Thời khóa biểu tuần</h3>
           <p>Tra cứu lịch học các ngày trong tuần. Bấm trực tiếp vào từng ô môn học để chỉnh sửa.</p>
         </div>
-        <div class="quick-card" onclick="switchTab('rules')">
-          <h3>📢 Nội quy & Thông báo</h3>
-          <p>Theo dõi lịch trực nhật theo dãy, quy định nề nếp và thông báo từ GVCN.</p>
+      </div>
+
+      <!-- XEM NHANH ẢNH LỚP NGAY TRÊN TRANG CHỦ -->
+      <div class="card" style="margin-top:1.5rem;">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Hình Ảnh Tập Thể Lớp 12C4</h2>
+            <p class="section-sub">Bấm vào từng ảnh để xem phóng to hoặc vào tab <strong>Ảnh lớp</strong> để xem đầy đủ 6 ảnh.</p>
+          </div>
+          <button class="btn btn-primary" onclick="switchTab('gallery')">Xem tất cả 6 ảnh →</button>
         </div>
+        <div class="gallery-grid" id="home-gallery-preview"></div>
       </div>
     </section>
 
-    <!-- 2. SƠ ĐỒ CHỖ NGỒI -->
+    <!-- 2. THƯ VIỆN ẢNH LỚP -->
+    <section id="gallery" class="tab-section">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Thư Viện Ảnh Tập Thể Lớp 12C4</h2>
+            <p class="section-sub">Lưu giữ các hoạt động học tập, ngoại khóa và kỷ niệm của lớp 12C4.</p>
+          </div>
+          <div class="no-print" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="openAddPhotoModal()">+ Thêm ảnh từ link</button>
+            <button class="btn btn-danger" onclick="resetPhotos()">↺ Khôi phục ảnh gốc</button>
+          </div>
+        </div>
+        <div class="gallery-grid" id="full-gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. SƠ ĐỒ CHỖ NGỒI -->
     <section id="seating" class="tab-section">
       <div class="card">
         <div class="section-header">
@@ -622,7 +784,7 @@
       </div>
     </section>
 
-    <!-- 3. DANH SÁCH LỚP -->
+    <!-- 4. DANH SÁCH LỚP -->
     <section id="roster" class="tab-section">
       <div class="card">
         <div class="section-header">
@@ -650,7 +812,7 @@
       </div>
     </section>
 
-    <!-- 4. THỜI KHÓA BIỂU -->
+    <!-- 5. THỜI KHÓA BIỂU -->
     <section id="schedule" class="tab-section">
       <div class="card">
         <div class="section-header">
@@ -679,7 +841,7 @@
       </div>
     </section>
 
-    <!-- 5. NỘI QUY & THÔNG BÁO -->
+    <!-- 6. NỘI QUY & THÔNG BÁO -->
     <section id="rules" class="tab-section">
       <div class="card">
         <div class="section-header">
@@ -687,6 +849,9 @@
             <h2 class="section-title">Thông Báo & Nội Quy Lớp 12C4</h2>
             <p class="section-sub">Thông tin sinh hoạt chung từ GVCN Trương Thị Tố Thanh và Ban cán sự lớp.</p>
           </div>
+          <a class="btn btn-primary" href="https://c3kontum.quangngai.edu.vn" target="_blank" rel="noopener noreferrer">
+            Xem thông báo Nhà trường ↗
+          </a>
         </div>
         <div class="notice-list">
           <div class="notice-item important">
@@ -706,7 +871,7 @@
     </section>
   </main>
 
-  <!-- MODAL SỬA THÔNG TIN -->
+  <!-- MODAL SỬA THÔNG TIN CHỖ NGỒI -->
   <div class="modal-backdrop" id="edit-modal">
     <div class="modal-box">
       <h3 style="margin-bottom:0.3rem;">Cập nhật vị trí ngồi</h3>
@@ -733,13 +898,54 @@
     </div>
   </div>
 
+  <!-- MODAL THÊM ẢNH LỚP -->
+  <div class="modal-backdrop" id="photo-modal">
+    <div class="modal-box">
+      <h3 style="margin-bottom:0.3rem;">Thêm ảnh kỷ niệm lớp 12C4</h3>
+      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1rem;">Dán đường dẫn ảnh (URL) hoặc tên file ảnh cùng thư mục.</p>
+      <div class="form-group">
+        <label>Đường dẫn ảnh (URL hoặc tên file)</label>
+        <input type="text" id="input-photo-url" placeholder="https://... hoặc ten-anh.jpg" />
+      </div>
+      <div class="form-group">
+        <label>Chú thích ảnh</label>
+        <input type="text" id="input-photo-caption" placeholder="VD: Sinh hoạt ngoại khóa 12C4" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn" onclick="closePhotoModal()">Hủy</button>
+        <button class="btn btn-primary" onclick="saveNewPhoto()">Thêm ảnh</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX XEM ẢNH PHÓNG TO -->
+  <div class="lightbox-backdrop" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="" onclick="event.stopPropagation()" />
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+    <button class="btn" style="background:#fff; color:#0f172a;" onclick="closeLightbox()">Đóng (Esc)</button>
+  </div>
+
   <footer>
-    Cổng Thông Tin Lớp 12C4 • GVCN: Trương Thị Tố Thanh
+    Cổng Thông Tin Lớp 12C4 • GVCN: Trương Thị Tố Thanh •
+    <a href="https://c3kontum.quangngai.edu.vn" target="_blank" rel="noopener noreferrer">
+      Website Nhà Trường (c3kontum.quangngai.edu.vn)
+    </a>
   </footer>
 
   <script>
     const STORAGE_KEY = 'sodo_12c4_real_v1';
     const SCHEDULE_KEY = 'tkb_12c4_real_v1';
+    const PHOTOS_KEY = 'anh_12c4_real_v1';
+
+    // 6 ẢNH TẬP THỂ LỚP 12C4
+    const DEFAULT_PHOTOS = [
+      { id: "p1", src: "anh1.png", caption: "Tập thể 12C4 lao động vệ sinh sân trường" },
+      { id: "p2", src: "anh2.png", caption: "Đại hội Chi đoàn lớp 12C4 nhiệm kỳ 2026–2027" },
+      { id: "p3", src: "anh3.png", caption: "Khoảnh khắc tại Đại hội Chi đoàn 12C4" },
+      { id: "p4", src: "anh4.png", caption: "Giờ sinh hoạt & học tập của tập thể 12C4" },
+      { id: "p5", src: "anh5.png", caption: "12C4 quây quần chúc mừng cùng cô giáo" },
+      { id: "p6", src: "anh6.png", caption: "Tập thể 12C4 tri ân cô chủ nhiệm mừng 20/11" }
+    ];
 
     // DỮ LIỆU CHÍNH XÁC TỪ CODE CỦA BẠN
     const DEFAULT_CLASS_DATA = [
@@ -800,6 +1006,7 @@
 
     let classData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(JSON.stringify(DEFAULT_CLASS_DATA));
     let schedule = JSON.parse(localStorage.getItem(SCHEDULE_KEY)) || JSON.parse(JSON.stringify(DEFAULT_SCHEDULE));
+    let photos = JSON.parse(localStorage.getItem(PHOTOS_KEY)) || JSON.parse(JSON.stringify(DEFAULT_PHOTOS));
     let swapMode = false;
     let selectedSeatId = null;
     let editingSeatId = null;
@@ -813,9 +1020,97 @@
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
       document.querySelectorAll('.tab-section').forEach(sec => sec.classList.toggle('active', sec.id === tabId));
       if (tabId === 'roster') renderRoster();
-      if (tabId === 'home') updateStats();
+      if (tabId === 'home') { updateStats(); renderGalleries(); }
+      if (tabId === 'gallery') renderGalleries();
     }
 
+    // THƯ VIỆN ẢNH
+    function savePhotos() {
+      localStorage.setItem(PHOTOS_KEY, JSON.stringify(photos));
+      renderGalleries();
+    }
+
+    function renderGalleries() {
+      const fullGrid = document.getElementById('full-gallery-grid');
+      const homeGrid = document.getElementById('home-gallery-preview');
+
+      const buildCard = (photo, allowDelete) => {
+        const card = document.createElement('div');
+        card.className = 'photo-card';
+        card.innerHTML = `
+          <div class="photo-thumb-wrap" onclick="openLightbox('${photo.src.replace(/'/g, "\'")}', '${photo.caption.replace(/'/g, "\'")}')">
+            <img src="${photo.src}" alt="${photo.caption}" loading="lazy" />
+          </div>
+          <div class="photo-caption">
+            <span>${photo.caption}</span>
+            ${allowDelete ? `<button class="photo-del-btn" title="Xóa ảnh" onclick="deletePhoto('${photo.id}')">✕</button>` : ''}
+          </div>
+        `;
+        return card;
+      };
+
+      if (fullGrid) {
+        fullGrid.innerHTML = '';
+        photos.forEach(p => fullGrid.appendChild(buildCard(p, true)));
+      }
+
+      if (homeGrid) {
+        homeGrid.innerHTML = '';
+        photos.slice(0, 3).forEach(p => homeGrid.appendChild(buildCard(p, false)));
+      }
+    }
+
+    function openAddPhotoModal() {
+      document.getElementById('input-photo-url').value = '';
+      document.getElementById('input-photo-caption').value = '';
+      document.getElementById('photo-modal').classList.add('open');
+    }
+
+    function closePhotoModal() {
+      document.getElementById('photo-modal').classList.remove('open');
+    }
+
+    function saveNewPhoto() {
+      const src = document.getElementById('input-photo-url').value.trim();
+      const caption = document.getElementById('input-photo-caption').value.trim() || 'Ảnh kỷ niệm lớp 12C4';
+      if (!src) return alert('Vui lòng nhập đường dẫn hoặc tên file ảnh.');
+      photos.unshift({ id: 'p_' + Date.now(), src, caption });
+      savePhotos();
+      closePhotoModal();
+    }
+
+    function deletePhoto(id) {
+      if (!confirm('Xóa ảnh này khỏi thư viện?')) return;
+      photos = photos.filter(p => p.id !== id);
+      savePhotos();
+    }
+
+    function resetPhotos() {
+      if (!confirm('Khôi phục lại 6 ảnh gốc của lớp 12C4?')) return;
+      photos = JSON.parse(JSON.stringify(DEFAULT_PHOTOS));
+      savePhotos();
+    }
+
+    function openLightbox(src, caption) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-img').alt = caption;
+      document.getElementById('lightbox-caption').textContent = caption;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLightbox();
+        closeModal();
+        closePhotoModal();
+      }
+    });
+
+    // SƠ ĐỒ CHỖ NGỒI
     function saveData() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(classData));
       updateStats();
@@ -840,7 +1135,6 @@
       document.getElementById('stat-total').textContent = `${count} Học sinh`;
     }
 
-    // RENDER SƠ ĐỒ CHỖ NGỒI
     function renderSeats() {
       const container = document.getElementById('so-do-lop');
       const keyword = document.getElementById('seat-search').value.trim().toLowerCase();
@@ -1038,10 +1332,10 @@
 
     // KHỞI TẠO
     updateStats();
+    renderGalleries();
     renderSeats();
     renderRoster();
     renderSchedule();
   </script>
 </body>
 </html>
-EOF
